@@ -8,16 +8,65 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- React 18, ReactDOM 18, Babel Standalone (JSX), and Chart.js -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- React 18, ReactDOM 18, Babel Standalone & Chart.js -->
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <div style="padding:2rem; color:#94a3b8; font-family:Inter,sans-serif;">
+      Initializing PulseOps React Dashboard...
+    </div>
+  </div>
 
-  <!-- React Application Entry -->
-  <script type="text/babel" src="app.jsx"></script>
-</body>
-</html>
+  <script type="text/babel" data-presets="react">
+    const { useState, useEffect, useRef, useMemo } = React;
+
+    const ANALYTICS_DATA = {
+      '7D': {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        revenue: [4200, 5100, 4800, 6400, 7200, 6900, 8450],
+        users: [1120, 1340, 1290, 1580, 1790, 1710, 2040],
+        channels: [48, 27, 15, 10],
+        kpis: [
+          { id: 'rev', label: 'Weekly Revenue', value: '₹43,050', delta: '+14.2%', up: true, icon: '💰' },
+          { id: 'usr', label: 'Active Developers', value: '10,870', delta: '+9.8%', up: true, icon: '👥' },
+          { id: 'api', label: 'API Requests', value: '1.42M', delta: '+18.4%', up: true, icon: '⚡' },
+          { id: 'lat', label: 'Avg P95 Latency', value: '42 ms', delta: '-6.1%', up: true, icon: '⏱️' }
+        ]
+      },
+      '30D': {
+        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+        revenue: [38500, 44200, 51900, 62400],
+        users: [8400, 9650, 11200, 13480],
+        channels: [52, 24, 14, 10],
+        kpis: [
+          { id: 'rev', label: 'Monthly Revenue', value: '₹1,97,000', delta: '+21.6%', up: true, icon: '💰' },
+          { id: 'usr', label: 'Active Developers', value: '42,730', delta: '+15.3%', up: true, icon: '👥' },
+          { id: 'api', label: 'API Requests', value: '6.84M', delta: '+24.1%', up: true, icon: '⚡' },
+          { id: 'lat', label: 'Avg P95 Latency', value: '39 ms', delta: '-8.4%', up: true, icon: '⏱️' }
+        ]
+      },
+      '90D': {
+        labels: ['Month 1', 'Month 2', 'Month 3'],
+        revenue: [165000, 197000, 248500],
+        users: [34200, 42730, 53900],
+        channels: [55, 22, 13, 10],
+        kpis: [
+          { id: 'rev', label: 'Quarterly Revenue', value: '₹6,10,500', delta: '+28.9%', up: true, icon: '💰' },
+          { id: 'usr', label: 'Active Developers', value: '130.8K', delta: '+19.7%', up: true, icon: '👥' },
+          { id: 'api', label: 'API Requests', value: '21.5M', delta: '+31.0%', up: true, icon: '⚡' },
+          { id: 'lat', label: 'Avg P95 Latency', value: '37 ms', delta: '-11.2%', up: true, icon: '⏱️' }
+        ]
+      }
+    };
+
+    const INITIAL_TRANSACTIONS = [
+      { id: 'TXN-9041', customer: 'Aarav Sharma', plan: 'Pro Team (10 Seats)', amount: 14900, status: 'completed', time: '2 mins ago' },
+      { id: 'TXN-9040', customer: 'Neha Verma', plan: 'Enterprise API Add-on', amount: 28500, status: 'completed', time: '18 mins ago' },
+      { id: 'TXN-9039', customer: 'Rohan Kulkarni', plan: 'Starter Cloud', amount: 2499, status: 'pending', time: '41 mins ago' },
+      { id: 'TXN-9038', customer: 'Priya Nair', plan: 'Pro Team (5 Seats)', amount: 7900, status: 'completed', time: '1 hr ago' },
+      { id: 'TXN-9037', customer: 'Devansh Gupta', plan: 'Dedicated GPU Node', amount: 19200, status: 'failed', time: '2 hrs ago' },
+      { id: 'TXN-9036', customer: 'Ananya Singh', plan: 'Pro Individual', amount: 1999, status: 'completed', time: '3 hrs
